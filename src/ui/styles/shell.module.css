@@ -1,0 +1,636 @@
+/* Elevated Maritime Pixel-Art Floating Game Shell — 88-92% Open 3D Harbor, ZERO Blur */
+
+.shellRoot {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.canvasHost {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hudLayer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+}
+
+/* ==================== TOP FLOATING PIXEL PILLS (NO SOLID BAR!) ==================== */
+.topFloatingRow {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top, 12px));
+  left: max(12px, env(safe-area-inset-left, 12px));
+  right: max(12px, env(safe-area-inset-right, 12px));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.cashPill {
+  pointer-events: auto;
+  border: 2px solid var(--border-ink);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  padding: 6px 12px 6px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: inset 0 2px 0 var(--inner-highlight), var(--shadow-pixel);
+  cursor: pointer;
+  min-height: 50px;
+  text-align: left;
+}
+
+.cashPill:hover {
+  background: var(--surface-elevated);
+}
+
+.cashPill:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 0 var(--inner-highlight), var(--shadow-pixel-pressed);
+}
+
+.coinBadge {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gold);
+  border: 2px solid var(--border-ink);
+  color: var(--accent-gold-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 -2px 0 rgba(184, 133, 29, 0.45);
+}
+
+.cashStack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.cashAmount {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.cashRate {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-price);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.starChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gold);
+  border: 2px solid var(--border-ink);
+  color: var(--accent-gold-ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Top-Center Friendly Bottleneck Pill (ONLY shown after tutorial + bottleneck active) */
+.bottleneckPill {
+  pointer-events: auto;
+  border: 2px solid var(--border-ink);
+  background: var(--accent-gold);
+  color: var(--accent-gold-ink);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), var(--shadow-pixel);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bottleneckPill:active {
+  transform: translateY(2px);
+  box-shadow: var(--shadow-pixel-pressed);
+}
+
+.topRightControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.circleControl {
+  pointer-events: auto;
+  border: 2px solid var(--border-ink);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  min-width: 48px;
+  height: 48px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: inset 0 2px 0 var(--inner-highlight), var(--shadow-pixel);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.circleControl:hover,
+.circleControl:focus-visible,
+.circleControl:active {
+  background: var(--surface-well);
+  color: var(--ink-primary);
+}
+
+.circleControl:active {
+  transform: translateY(2px);
+  box-shadow: var(--shadow-pixel-pressed);
+}
+
+.circleControlPaused,
+.circleControlPaused:hover,
+.circleControlPaused:focus-visible,
+.circleControlPaused:active {
+  background: var(--accent-gold);
+  color: var(--accent-gold-ink);
+}
+
+.circleControlFast,
+.circleControlFast:hover,
+.circleControlFast:focus-visible,
+.circleControlFast:active {
+  background: var(--cta-green);
+  color: #fffaf0;
+}
+
+/* ==================== UNIFIED FLOATING BOTTOM PIXEL GAME DOCK ==================== */
+.bottomDockWrap {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  transform: translateX(-50%);
+  z-index: var(--z-dock);
+  pointer-events: none;
+  max-width: calc(100vw - 16px);
+}
+
+.bottomDock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 2px solid var(--border-ink);
+  box-shadow: inset 0 2px 0 var(--inner-highlight), var(--shadow-pixel);
+}
+
+.dockBtn {
+  position: relative;
+  border: 2px solid var(--border-ink);
+  background: var(--surface-well);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  min-width: 68px;
+  height: 54px;
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 2px 0 var(--inner-highlight), 0 3px 0 var(--border-ink);
+}
+
+.dockBtn:hover {
+  background: var(--surface-hover);
+}
+
+.dockBtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--border-ink);
+}
+
+.dockBtnActive {
+  background: var(--cta-green);
+  color: #fffaf0;
+  border-color: var(--border-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 3px 0 var(--cta-green-lip);
+}
+
+.dockBtnActive:hover {
+  background: var(--cta-green-hover);
+}
+
+.dockBadgeDot {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--accent-gold);
+  border: 2px solid var(--border-ink);
+}
+
+/* ==================== FLOATING MANAGER SKILL BUTTONS (BOTTOM-RIGHT) ==================== */
+.skillDock {
+  pointer-events: none;
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 14px));
+  bottom: max(88px, calc(env(safe-area-inset-bottom, 14px) + 80px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: var(--z-dock);
+}
+
+/* ==================== COMPACT BOTTOM INSPECTOR & BUILD STRIP ==================== */
+.bottomOverlayAnchor {
+  pointer-events: none;
+  position: fixed;
+  left: 50%;
+  bottom: max(88px, calc(env(safe-area-inset-bottom, 14px) + 80px));
+  transform: translateX(-50%);
+  width: min(430px, calc(100vw - 20px));
+  z-index: var(--z-inspector);
+}
+
+.bottomOverlayAnchorNoDock {
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
+}
+
+.bottomBuildAnchor {
+  pointer-events: none;
+  position: fixed;
+  left: 50%;
+  bottom: max(88px, calc(env(safe-area-inset-bottom, 14px) + 80px));
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 20px));
+  z-index: var(--z-inspector);
+}
+
+.inspectorCard {
+  pointer-events: auto;
+  background: var(--surface-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 2px 0 var(--inner-highlight), var(--shadow-pixel);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  user-select: text;
+}
+
+.inspectorTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inspectorTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.inspectorTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.closeCircle {
+  border: 2px solid var(--border-ink);
+  background: var(--surface-well);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 var(--border-ink);
+}
+
+.closeCircle:hover {
+  background: var(--surface-hover);
+}
+
+.closeCircle:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.sheetHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.helpCircle {
+  border: 2px solid var(--border-ink);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 var(--border-ink);
+}
+
+.helpCircle:hover {
+  background: var(--accent-gold-soft);
+}
+
+.helpCircleActive {
+  background: var(--accent-gold);
+  color: var(--accent-gold-ink);
+}
+
+.helpCircle:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==================== CENTERED PIXEL SHEET MODAL (TEAM / MONEY / SHIPS / GOALS) ==================== */
+.sheetScrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-sheet);
+  background: var(--surface-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  pointer-events: auto;
+}
+
+.sheetModal {
+  width: min(520px, calc(100vw - 24px));
+  max-height: 76dvh;
+  background: var(--surface-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 2px 0 var(--inner-highlight), var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: text;
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px 11px;
+  border-bottom: 2px solid var(--border-ink);
+  background: var(--surface-well);
+  flex-shrink: 0;
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.sheetBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==================== INTERACTIVE TUTORIAL GUIDE CARD ==================== */
+.tutorialAnchor {
+  pointer-events: none;
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 24px));
+  z-index: var(--z-tutorial);
+}
+
+.tutorialAnchorAboveDock {
+  bottom: max(92px, calc(env(safe-area-inset-bottom, 14px) + 84px));
+}
+
+.tutorialAnchorTop {
+  bottom: auto;
+  top: max(76px, calc(env(safe-area-inset-top, 12px) + 64px));
+}
+
+.tutorialCard {
+  pointer-events: auto;
+  background: var(--surface-card);
+  border: 2px solid var(--border-ink);
+  outline: 3px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 6px rgba(242, 193, 78, 0.32), var(--shadow-modal);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tutorialHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tutorialDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tutorialDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 2px solid var(--border-ink);
+  background: var(--surface-well);
+}
+
+.tutorialDotDone {
+  background: var(--cta-green);
+}
+
+.tutorialDotActive {
+  background: var(--accent-gold);
+  width: 24px;
+}
+
+.tutorialSkipBtn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.tutorialSkipBtn:hover {
+  background: var(--surface-well);
+  color: var(--ink-primary);
+}
+
+.tutorialTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.tutorialBody {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.tutorialActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== STEPPED GOLDEN TUTORIAL HIGHLIGHT RING ==================== */
+.tutorialHighlight {
+  position: relative;
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px rgba(242, 193, 78, 0.35), var(--shadow-pixel) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tutorialPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+  }
+
+  :root:not([data-reduced-motion='true']) .tutorialHighlight {
+    animation: tutorialPulse 1.3s ease-in-out infinite;
+  }
+}
+
+/* ==================== TOAST BANNER ==================== */
+.toastSlot {
+  pointer-events: none;
+  position: fixed;
+  top: max(74px, calc(env(safe-area-inset-top, 12px) + 60px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  max-width: min(400px, calc(100vw - 24px));
+}
+
+/* ==================== MOBILE PORTRAIT COMPACT TUNING (<= 520px) ==================== */
+@media (max-width: 520px) {
+  .topFloatingRow {
+    top: max(10px, env(safe-area-inset-top, 10px));
+    left: 10px;
+    right: 10px;
+  }
+
+  .cashPill {
+    padding: 5px 10px 5px 7px;
+    gap: 7px;
+    min-height: 46px;
+  }
+
+  .coinBadge {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cashAmount {
+    font-size: 16px;
+  }
+
+  .cashRate {
+    font-size: 14px;
+  }
+
+  .circleControl {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+
+  .bottomDock {
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .dockBtn {
+    min-width: 60px;
+    height: 52px;
+    padding: 4px 5px;
+    font-size: 12px;
+  }
+
+  .bottleneckPill {
+    display: none;
+  }
+}

@@ -1,0 +1,177 @@
+/* Elevated Maritime Pixel-Art Palette — Warm Paper, Deep Ink & Sea-Green CTAs */
+/* ZERO backdrop-filter blur · Strict Zero-Inline CSP Compliant */
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: 'Pixelify Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Pixelify Sans', ui-monospace, monospace;
+
+  /* Crisp Stepped Pixel-Art Radii */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-pill: 4px;
+
+  --z-canvas: 0;
+  --z-hud: 10;
+  --z-inspector: 22;
+  --z-dock: 26;
+  --z-tutorial: 28;
+  --z-modal-sheet: 34;
+  --z-toast: 40;
+
+  /* Daylight Paper Pixel Theme (Default) */
+  --surface-canvas: #163046;
+  --surface-card: #fffaf0;
+  --surface-elevated: #fffdf8;
+  --surface-well: #e9dfca;
+  --surface-subtle: #e9dfca;
+  --surface-hover: #dfd2b8;
+  --surface-active: #d9efe9;
+  --surface-disabled: #ddd5c3;
+  --surface-scrim: rgba(20, 34, 48, 0.56);
+
+  --ink-primary: #24364a;
+  --ink-secondary: #5a6a7c;
+  --ink-muted: #5a6a7c;
+  --ink-disabled: #6d7b8a;
+  --ink-inverse: #fffaf0;
+  --ink-price: #1d6f66;
+
+  --border-ink: #24364a;
+  --border-subtle: #c9bea8;
+  --border-strong: #24364a;
+  --border-gold: #f2c14e;
+  --inner-highlight: rgba(255, 255, 255, 0.65);
+
+  /* Sea-Green Primary Action Button with 3D Pixel Lip */
+  --cta-green: #23897d;
+  --cta-green-hover: #1d6f66;
+  --cta-green-lip: #15554e;
+
+  /* Harbor Gold Badges, Stars & Tutorial Highlights */
+  --accent-gold: #f2c14e;
+  --accent-gold-hover: #e3b03c;
+  --accent-gold-lip: #b8851d;
+  --accent-gold-soft: #fdf0c8;
+  --accent-gold-ink: #24364a;
+
+  /* Maritime Sea Accent */
+  --accent-sea: #23897d;
+  --accent-sea-soft: #d9efe9;
+
+  /* Semantic Status Colors */
+  --status-optimal: #1d6f66;
+  --status-optimal-bg: #d9efe9;
+  --status-warning: #8f5c00;
+  --status-warning-bg: #fdf0c8;
+  --status-bottleneck: #c93b2b;
+  --status-bottleneck-bg: #fde2de;
+  --status-coral: #ee6454;
+  --status-synergy: #3b4f9e;
+  --status-synergy-bg: #e1e6fb;
+
+  /* Chunky Stepped Pixel Shadows */
+  --shadow-pixel: 0 4px 0 var(--border-ink);
+  --shadow-pixel-pressed: 0 2px 0 var(--border-ink);
+  --shadow-modal: 0 6px 0 var(--border-ink);
+
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(36, 54, 74, 0.32);
+  accent-color: var(--cta-green);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root[data-theme='daylight'] {
+  color-scheme: light;
+}
+
+/* Night Bridge Pixel Theme */
+:root[data-theme='night'] {
+  color-scheme: dark;
+
+  --surface-card: #182738;
+  --surface-elevated: #1e3147;
+  --surface-well: #101b28;
+  --surface-subtle: #101b28;
+  --surface-hover: #21364e;
+  --surface-active: #143d3b;
+  --surface-disabled: #223244;
+  --surface-scrim: rgba(8, 14, 22, 0.72);
+
+  --ink-primary: #f5efe2;
+  --ink-secondary: #b8c7d9;
+  --ink-muted: #98abc0;
+  --ink-disabled: #8da1b6;
+  --ink-inverse: #101b28;
+  --ink-price: #4dd0c1;
+
+  --border-ink: #3c5775;
+  --border-subtle: #2e4560;
+  --border-strong: #53759b;
+  --border-gold: #f2c14e;
+  --inner-highlight: rgba(255, 250, 240, 0.12);
+
+  --cta-green: #2fa89a;
+  --cta-green-hover: #23897d;
+  --cta-green-lip: #16564f;
+
+  --accent-gold: #f2c14e;
+  --accent-gold-hover: #e5b33d;
+  --accent-gold-lip: #9e7217;
+  --accent-gold-soft: #3c3014;
+  --accent-gold-ink: #101b28;
+
+  --accent-sea: #2fa89a;
+  --accent-sea-soft: #143d3b;
+
+  --status-optimal: #4dd0c1;
+  --status-optimal-bg: #133936;
+  --status-warning: #f2c14e;
+  --status-warning-bg: #3c3014;
+  --status-bottleneck: #f07163;
+  --status-bottleneck-bg: #451c1a;
+  --status-coral: #f07163;
+  --status-synergy: #a7b8ff;
+  --status-synergy-bg: #222b54;
+
+  --shadow-pixel: 0 4px 0 #09111a;
+  --shadow-pixel-pressed: 0 2px 0 #09111a;
+  --shadow-modal: 0 6px 0 #09111a;
+
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(245, 239, 226, 0.28);
+  accent-color: var(--cta-green);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Colorblind-Safe High-Contrast Mode */
+:root[data-colorblind='high_contrast'] {
+  --cta-green: #0072b2;
+  --cta-green-hover: #005b8f;
+  --cta-green-lip: #00446b;
+  --ink-price: #005b8f;
+  --status-optimal: #005b8f;
+  --status-optimal-bg: #dbeeff;
+  --status-warning: #8f5c00;
+  --status-warning-bg: #fff1cc;
+  --status-bottleneck: #c24600;
+  --status-bottleneck-bg: #ffe5d4;
+  --status-coral: #d55e00;
+}
+
+:root[data-theme='night'][data-colorblind='high_contrast'] {
+  --cta-green: #56b4e9;
+  --cta-green-hover: #7ec8f2;
+  --cta-green-lip: #0072b2;
+  --ink-price: #7ec8f2;
+  --status-optimal: #56b4e9;
+  --status-optimal-bg: #12344d;
+  --status-warning: #f0e442;
+  --status-warning-bg: #3d3710;
+  --status-bottleneck: #ff8533;
+  --status-bottleneck-bg: #47210c;
+  --status-coral: #ff8533;
+}

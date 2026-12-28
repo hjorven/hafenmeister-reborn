@@ -1,0 +1,189 @@
+/* Crisp Maritime Pixel-Art Native <dialog> Modals — ZERO Blur */
+
+.dialogInner {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 34px);
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 12px;
+  border-bottom: 2px solid var(--border-ink);
+  background: var(--surface-well);
+}
+
+.dialogTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.dialogSubtitle {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.dialogCloseBtn {
+  border: 2px solid var(--border-ink);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 var(--border-ink);
+}
+
+.dialogCloseBtn:hover {
+  background: var(--surface-hover);
+}
+
+.dialogCloseBtn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.dialogBody {
+  padding: 14px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialogFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px 16px;
+  border-top: 2px solid var(--border-ink);
+  background: var(--surface-well);
+}
+
+.fieldRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fieldLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.fieldStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rangeInput {
+  flex: 1;
+  max-width: 190px;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.perfBadge {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-well);
+  border: 2px solid var(--border-ink);
+  font-size: 14px;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.saveTextarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-ink);
+  background: var(--surface-elevated);
+  color: var(--ink-primary);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  resize: vertical;
+  user-select: text;
+}
+
+.statusMsgOk {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-price);
+}
+
+.statusMsgErr {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--status-bottleneck);
+}
+
+.offlineHero {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--status-optimal-bg);
+  border: 2px solid var(--border-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.offlineHeroLabel {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-price);
+}
+
+.offlineHeroAmount {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink-price);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.tipBanner {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gold-soft);
+  border: 2px solid var(--border-ink);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
